@@ -1,0 +1,15 @@
+# Local env files
+.env
+.env.*
+!.env.example
+
+# node_modules
+node_modules/
+
+# Mac / Windows files
+.DS_Store
+Thumbs.db
+
+# Astro build output
+dist/
+.astro/

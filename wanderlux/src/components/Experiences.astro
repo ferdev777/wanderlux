@@ -1,0 +1,325 @@
+---
+const experiences = [
+  {
+    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>`,
+    number: '01',
+    title: 'Alojamientos Únicos',
+    desc: 'Desde overwater bungalows en Bora Bora hasta castillos medievales en la Toscana. Seleccionamos propiedades que son destinos en sí mismas.',
+    highlight: 'Hoteles boutique · Villas privadas · Resorts all-inclusive',
+  },
+  {
+    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
+    number: '02',
+    title: 'Vuelos Premium',
+    desc: 'Business y primera clase con las mejores aerolíneas del mundo. Gestionamos conexiones, upgrades y el mejor precio garantizado.',
+    highlight: 'Business class · Vuelos privados · Charters',
+  },
+  {
+    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    number: '03',
+    title: 'Guías Locales Expertos',
+    desc: 'Cada destino cuenta con guías especializados que revelan los secretos que los turistas no conocen. Experiencias auténticas, no recorridos masivos.',
+    highlight: 'Guías privados · Tours exclusivos · Acceso VIP',
+  },
+  {
+    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    number: '04',
+    title: 'Seguro y Asistencia 24/7',
+    desc: 'Viajá tranquilo. Nuestro equipo está disponible las 24 horas para resolver cualquier imprevisto donde sea que estés en el mundo.',
+    highlight: 'Cobertura total · Asistencia médica · Soporte permanente',
+  },
+];
+---
+
+<section class="experiences" id="experiencias">
+  <!-- Left editorial column -->
+  <div class="exp-editorial">
+    <div class="editorial-content">
+      <p class="eyebrow reveal">Lo que ofrecemos</p>
+      <h2 class="exp-title reveal" data-delay="100">
+        Cada viaje,<br/>
+        <em class="serif-em">una obra<br/>de arte</em>
+      </h2>
+      <p class="exp-desc reveal" data-delay="200">
+        No somos una agencia más. Somos arquitectos de memorias. 
+        Cada itinerario es diseñado a medida, pensando en cada 
+        detalle para que el único trabajo sea disfrutar.
+      </p>
+
+      <div class="stats-row reveal" data-delay="300">
+        <div class="stat">
+          <span class="stat-num">2.400+</span>
+          <span class="stat-label">Viajes realizados</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">68</span>
+          <span class="stat-label">Destinos activos</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">4.9★</span>
+          <span class="stat-label">Rating promedio</span>
+        </div>
+      </div>
+
+      <!-- Feature image -->
+      <div class="editorial-image reveal" data-delay="150">
+        <img
+          src="/images/exp-borabora.jpg"
+          alt="Experiencia de lujo"
+          loading="lazy"
+        />
+        <div class="image-caption">
+          <span>Bora Bora, Polinesia Francesa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right services list -->
+  <div class="exp-services">
+    {experiences.map((exp, i) => (
+      <div class="service-item reveal hoverable" data-delay={String(i * 80)}>
+        <div class="service-left">
+          <span class="service-num">{exp.number}</span>
+          <div class="service-icon" set:html={exp.icon} />
+        </div>
+        <div class="service-right">
+          <h3 class="service-title">{exp.title}</h3>
+          <p class="service-desc">{exp.desc}</p>
+          <span class="service-highlight">{exp.highlight}</span>
+        </div>
+        <div class="service-line"></div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+.experiences {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  position: relative;
+}
+
+.exp-editorial {
+  background: var(--charcoal);
+  padding: 8rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.exp-editorial::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.editorial-content {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+}
+
+.eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.exp-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 4.5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  margin-bottom: 2rem;
+}
+
+.serif-em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+  font-size: 0.95em;
+}
+
+.exp-desc {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--mist);
+  margin-bottom: 3rem;
+}
+
+.stats-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mist);
+}
+
+.stat-divider {
+  width: 1px;
+  height: 40px;
+  background: rgba(201,169,110,0.2);
+}
+
+.editorial-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.editorial-image img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.editorial-image:hover img { transform: scale(1.04); }
+
+.image-caption {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: rgba(10,10,10,0.8);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-left: 2px solid var(--gold);
+}
+
+/* Services list */
+.exp-services {
+  background: var(--black);
+  padding: 8rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.service-item {
+  position: relative;
+  padding: 2.5rem 0;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  cursor: default;
+  transition: padding 0.4s ease;
+}
+
+.service-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+}
+
+.service-item:hover::after {
+  background: rgba(201,169,110,0.2);
+}
+
+.service-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 50px;
+}
+
+.service-num {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  opacity: 0.5;
+}
+
+.service-icon {
+  color: var(--gold);
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+.service-item:hover .service-icon { opacity: 1; }
+
+.service-right { flex: 1; }
+
+.service-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.6rem;
+  transition: color 0.3s;
+}
+
+.service-item:hover .service-title { color: var(--gold); }
+
+.service-desc {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--mist);
+  margin-bottom: 0.75rem;
+}
+
+.service-highlight {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--coral);
+}
+
+@media (max-width: 1024px) {
+  .experiences { grid-template-columns: 1fr; }
+  .exp-editorial, .exp-services { padding: 5rem 2rem; }
+  .editorial-content { max-width: 100%; }
+}
+</style>

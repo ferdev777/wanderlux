@@ -1,0 +1,356 @@
+---
+const destinations = [
+  {
+    name: 'Santorini',
+    country: 'Grecia',
+    tagline: 'Donde el Mediterráneo se vuelve eterno',
+    image: '/images/dest-santorini.jpg',
+    price: 'desde $2.890',
+    nights: '7 noches',
+    tag: 'Más Popular',
+    size: 'large',
+  },
+  {
+    name: 'Kyoto',
+    country: 'Japón',
+    tagline: 'Tradición y silencio milenario',
+    image: '/images/dest-kyoto.jpg',
+    price: 'desde $3.450',
+    nights: '10 noches',
+    tag: 'Exclusivo',
+    size: 'medium',
+  },
+  {
+    name: 'Maldivas',
+    country: 'Océano Índico',
+    tagline: 'El paraíso no es un destino, es aquí',
+    image: '/images/dest-maldivas.jpg',
+    price: 'desde $4.200',
+    nights: '8 noches',
+    tag: 'Premium',
+    size: 'medium',
+  },
+  {
+    name: 'Marruecos',
+    country: 'Norte de África',
+    tagline: 'Un laberinto de colores y especias',
+    image: '/images/dest-marruecos.jpg',
+    price: 'desde $1.890',
+    nights: '9 noches',
+    tag: 'Aventura',
+    size: 'small',
+  },
+  {
+    name: 'Patagonia',
+    country: 'Argentina / Chile',
+    tagline: 'El fin del mundo te espera',
+    image: '/images/dest-patagonia.jpg',
+    price: 'desde $2.100',
+    nights: '12 noches',
+    tag: 'Aventura',
+    size: 'small',
+  },
+];
+---
+
+<section class="destinations" id="destinos">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Destinos Curados</p>
+      <h2 class="section-title">
+        Lugares que<br/>
+        <em class="serif-italic">cambian vidas</em>
+      </h2>
+      <a href="#contacto" class="header-link">
+        Ver todos los destinos →
+      </a>
+    </div>
+
+    <div class="dest-grid">
+      {destinations.map((d, i) => (
+        <article
+          class={`dest-card card size-${d.size} reveal hoverable`}
+          data-delay={String(i * 100)}
+        >
+          <div class="card-image">
+            <img src={d.image} alt={d.name} loading="lazy" />
+          </div>
+          <div class="card-overlay"></div>
+
+          {d.tag && <span class="card-tag">{d.tag}</span>}
+
+          <div class="card-content">
+            <div class="card-location">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              {d.country}
+            </div>
+            <h3 class="card-name">{d.name}</h3>
+            <p class="card-tagline">{d.tagline}</p>
+            <div class="card-footer">
+              <div class="card-price">
+                <span class="price-amount">{d.price}</span>
+                <span class="price-nights">· {d.nights}</span>
+              </div>
+              <span class="card-cta">Explorar →</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.destinations {
+  padding: 8rem 0;
+  background: var(--deep);
+  position: relative;
+  overflow: hidden;
+}
+
+.destinations::before {
+  content: 'DESTINOS';
+  position: absolute;
+  top: 3rem;
+  left: -2rem;
+  font-family: var(--font-display);
+  font-size: 18vw;
+  color: rgba(201,169,110,0.03);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 1;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  margin-top: 2.5rem;
+}
+
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+  font-size: 0.95em;
+}
+
+.header-link {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 2px;
+  transition: all 0.3s;
+  white-space: nowrap;
+  align-self: flex-end;
+}
+
+.header-link:hover { color: var(--coral); border-color: var(--coral); }
+
+/* Grid layout */
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto;
+  gap: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.dest-card:nth-child(1) { grid-column: span 7; grid-row: span 2; }
+.dest-card:nth-child(2) { grid-column: span 5; }
+.dest-card:nth-child(3) { grid-column: span 5; }
+.dest-card:nth-child(4) { grid-column: span 6; }
+.dest-card:nth-child(5) { grid-column: span 6; }
+
+.dest-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 280px;
+}
+
+.dest-card:nth-child(1) { min-height: 580px; }
+.dest-card:nth-child(2),
+.dest-card:nth-child(3) { min-height: 280px; }
+
+.card-image {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dest-card:hover .card-image { transform: scale(1.06); }
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.9) 0%,
+    rgba(0,0,0,0.3) 50%,
+    rgba(0,0,0,0.1) 100%
+  );
+  transition: background 0.4s;
+}
+
+.dest-card:hover .card-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.95) 0%,
+    rgba(0,0,0,0.4) 60%,
+    rgba(0,0,0,0.15) 100%
+  );
+}
+
+.card-tag {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  padding: 0.3rem 0.8rem;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+.card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem;
+  z-index: 1;
+}
+
+.card-location {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.card-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  letter-spacing: 0.03em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.card-tagline {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--mist);
+  margin-bottom: 1.25rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.4s ease;
+}
+
+.dest-card:hover .card-tagline {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.price-amount {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--white);
+}
+
+.price-nights {
+  font-size: 0.75rem;
+  color: var(--mist);
+}
+
+.card-cta {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.4s ease;
+}
+
+.dest-card:hover .card-cta {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 1024px) {
+  .dest-card:nth-child(1) { grid-column: span 12; min-height: 450px; }
+  .dest-card:nth-child(2) { grid-column: span 6; }
+  .dest-card:nth-child(3) { grid-column: span 6; }
+  .dest-card:nth-child(4) { grid-column: span 6; }
+  .dest-card:nth-child(5) { grid-column: span 6; }
+}
+
+@media (max-width: 640px) {
+  .dest-grid { gap: 0.75rem; }
+  .dest-card { grid-column: span 12 !important; min-height: 300px !important; }
+}
+</style>
